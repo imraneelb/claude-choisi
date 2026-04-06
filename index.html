@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NutriSnap — Analyse IA de tes repas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-brand" onclick="showSection('landing')">🥗 NutriSnap</div>
+  <div class="nav-right">
+    <button class="btn-dark-toggle" onclick="toggleDark()" title="Mode sombre">🌙</button>
+    <button class="btn-nav-cta" onclick="showSection('app')">Analyser →</button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     LANDING
+══════════════════════════════════════════ -->
+<section id="section-landing">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🤖 Propulsé par Claude IA</div>
+      <h1>Connais chaque<br><span class="gradient-text">calorie</span><br>que tu manges</h1>
+      <p class="hero-p">Photo de ton plat ou de ton frigo → analyse complète en 5 secondes. Calories, macros, recettes adaptées à tes objectifs.</p>
+      <div class="hero-btns">
+        <button class="btn-hero-primary" onclick="showSection('app')">Commencer gratuitement →</button>
+        <a class="btn-hero-secondary" href="#demo">Voir un exemple</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-n">5s</span><span class="stat-l">analyse</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-n">2</span><span class="stat-l">modes</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-n">100%</span><span class="stat-l">gratuit</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="mock-nav">🥗 NutriSnap</div>
+          <div class="mock-result">
+            <div class="mock-food-img">🍝</div>
+            <div class="mock-name">Pâtes Carbonara</div>
+            <div class="mock-cal">650 kcal</div>
+            <div class="mock-bars">
+              <div class="mock-bar" style="--c:#3b82f6;--w:55%">Prot 28g</div>
+              <div class="mock-bar" style="--c:#f97316;--w:80%">Gluc 72g</div>
+              <div class="mock-bar" style="--c:#a855f7;--w:45%">Lip 26g</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-glow"></div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="features-section">
+    <div class="section-label">Fonctionnalités</div>
+    <h2 class="section-title">Tout ce dont tu as besoin</h2>
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-icon" style="background:#dcfce7;color:#16a34a">📸</div>
+        <h3>Analyse de plat</h3>
+        <p>Photo de n'importe quel plat → calories, protéines, glucides, lipides, fibres + conseil santé personnalisé.</p>
+      </div>
+      <div class="feat-card feat-featured">
+        <div class="feat-badge">Populaire</div>
+        <div class="feat-icon" style="background:#dbeafe;color:#1d4ed8">🧊</div>
+        <h3>Recette depuis le frigo</h3>
+        <p>Photo de ton frigo → l'IA détecte tes ingrédients et génère une recette adaptée à ton objectif (plaisir ou protéines).</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:#fef3c7;color:#92400e">🎯</div>
+        <h3>Suivi des objectifs</h3>
+        <p>Définis ton apport calorique journalier et suis ta progression avec un historique de toutes tes analyses.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="steps-section">
+    <div class="section-label">Procédure</div>
+    <h2 class="section-title">En 3 étapes simples</h2>
+    <div class="steps-row">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-icon">📱</div>
+        <h3>Prends une photo</h3>
+        <p>Depuis ta galerie ou directement avec l'appareil photo</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-icon">🤖</div>
+        <h3>L'IA analyse</h3>
+        <p>Claude reconnaît les aliments et calcule les valeurs nutritionnelles</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-icon">📊</div>
+        <h3>Reçois les résultats</h3>
+        <p>Macros détaillées, conseils personnalisés ou recette complète</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEMO -->
+  <div class="demo-section" id="demo">
+    <div class="section-label">Démo</div>
+    <h2 class="section-title">Exemples de résultats</h2>
+    <div class="demo-grid">
+
+      <!-- Demo 1: Meal Analysis -->
+      <div class="demo-card">
+        <div class="demo-tag">📸 Analyse de plat</div>
+        <div class="demo-img demo-img-meal">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500&q=80" alt="Pizza" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+          <div class="demo-img-fallback">🍕</div>
+        </div>
+        <div class="demo-body">
+          <div class="demo-meal-header">
+            <h3>Pizza Margherita</h3>
+            <span class="demo-confidence">✅ Haute précision</span>
+          </div>
+          <div class="demo-calories-row">
+            <span class="demo-cal-big">720</span>
+            <span class="demo-cal-unit">kcal / portion</span>
+          </div>
+          <div class="demo-macros-row">
+            <div class="demo-macro" style="--mc:#3b82f6">
+              <div class="dm-val">32g</div>
+              <div class="dm-lbl">Protéines</div>
+            </div>
+            <div class="demo-macro" style="--mc:#f97316">
+              <div class="dm-val">88g</div>
+              <div class="dm-lbl">Glucides</div>
+            </div>
+            <div class="demo-macro" style="--mc:#a855f7">
+              <div class="dm-val">24g</div>
+              <div class="dm-lbl">Lipides</div>
+            </div>
+            <div class="demo-macro" style="--mc:#22c55e">
+              <div class="dm-val">4g</div>
+              <div class="dm-lbl">Fibres</div>
+            </div>
+          </div>
+          <div class="demo-tip">💡 Privilégie une version complète pour plus de fibres et de protéines.</div>
+        </div>
+      </div>
+
+      <!-- Demo 2: Fridge Recipe -->
+      <div class="demo-card">
+        <div class="demo-tag">🧊 Recette depuis le frigo</div>
+        <div class="demo-img demo-img-fridge">
+          <img src="https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=500&q=80" alt="Frigo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+          <div class="demo-img-fallback">🧊</div>
+        </div>
+        <div class="demo-body">
+          <div class="demo-meal-header">
+            <h3>Omelette crémeuse aux légumes</h3>
+            <div class="demo-meta-row">
+              <span class="demo-meta-tag">⏱ 15 min</span>
+              <span class="demo-meta-tag">⭐ Facile</span>
+              <span class="demo-meta-tag">👥 2 pers.</span>
+            </div>
+          </div>
+          <div class="demo-ingr">
+            <div class="demo-ingr-label">🔍 Détectés dans le frigo :</div>
+            <div class="demo-tags-row">
+              <span class="demo-ingr-tag">œufs</span>
+              <span class="demo-ingr-tag">fromage</span>
+              <span class="demo-ingr-tag">poivrons</span>
+              <span class="demo-ingr-tag">tomates</span>
+              <span class="demo-ingr-tag">crème fraîche</span>
+            </div>
+          </div>
+          <div class="demo-steps-preview">
+            <div class="demo-step">① Battre 4 œufs avec la crème fraîche, sel et poivre</div>
+            <div class="demo-step">② Faire revenir les légumes émincés 3 min à feu vif</div>
+            <div class="demo-step">③ Verser les œufs, parsemer de fromage râpé</div>
+          </div>
+          <div class="demo-tip">💡 Ajoute des herbes fraîches pour plus de saveur sans calories.</div>
+        </div>
+      </div>
+
+    </div>
+    <div class="demo-cta">
+      <button class="btn-hero-primary" onclick="showSection('app')">Essayer avec mes propres photos →</button>
+    </div>
+  </div>
+
+  <!-- FINAL CTA -->
+  <div class="final-cta">
+    <div class="final-cta-inner">
+      <h2>Prêt à mieux manger ?</h2>
+      <p>Gratuit, sans inscription, fonctionne sur tous les appareils.</p>
+      <button class="btn-hero-primary" onclick="showSection('app')">Commencer maintenant →</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div>🥗 NutriSnap — Propulsé par <strong>Claude IA</strong> d'Anthropic</div>
+    <div style="color:var(--text-muted);font-size:.75rem;margin-top:.4rem">Les estimations nutritionnelles sont indicatives. Consultez un professionnel de santé pour un suivi précis.</div>
+  </footer>
+
+</section><!-- end landing -->
+
+<!-- ══════════════════════════════════════════
+     APP
+══════════════════════════════════════════ -->
+<section id="section-app" class="hidden">
+
+  <!-- Back to landing -->
+  <div class="app-topbar">
+    <button class="btn-back-landing" onclick="showSection('landing')">← Accueil</button>
+    <span class="app-topbar-title" id="app-topbar-title">NutriSnap</span>
+    <button class="btn-dark-toggle small" onclick="toggleDark()">🌙</button>
+  </div>
+
+  <!-- VIEWS -->
+  <div class="app-body">
+
+    <!-- HOME -->
+    <div id="view-home" class="view active">
+      <div class="daily-tracker" id="daily-tracker">
+        <div class="tracker-label">Aujourd'hui</div>
+        <div class="tracker-row">
+          <span id="tracker-current">0</span>
+          <span class="tracker-sep">/</span>
+          <span id="tracker-goal">2000</span>
+          <span class="tracker-unit">kcal</span>
+        </div>
+        <div class="tracker-bar"><div class="tracker-fill" id="tracker-fill"></div></div>
+      </div>
+      <div class="home-cards">
+        <div class="home-card card-meal" onclick="showView('meal')">
+          <div class="home-card-img">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&q=80" alt="Plat" onerror="this.style.display='none'"/>
+            <div class="home-card-overlay"></div>
+          </div>
+          <div class="home-card-body">
+            <div class="home-card-icon">📸</div>
+            <h2>Analyser mon plat</h2>
+            <p>Calories & macros en 5 secondes</p>
+            <div class="home-card-cta">C'est parti →</div>
+          </div>
+        </div>
+        <div class="home-card card-fridge" onclick="showView('fridge')">
+          <div class="home-card-img">
+            <img src="https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=400&q=80" alt="Frigo" onerror="this.style.display='none'"/>
+            <div class="home-card-overlay"></div>
+          </div>
+          <div class="home-card-body">
+            <div class="home-card-icon">🧊</div>
+            <h2>Recette depuis mon frigo</h2>
+            <p>Photo → recette adaptée à tes objectifs</p>
+            <div class="home-card-cta">Cuisiner →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEAL UPLOAD -->
+    <div id="view-meal" class="view hidden">
+      <div class="view-header">
+        <button class="btn-view-back" onclick="showView('home')">←</button>
+        <h2>📸 Analyser un plat</h2>
+      </div>
+      <div class="input-mode-toggle">
+        <button class="btn-mode active" id="mode-meal-photo" onclick="setMode('meal','photo')">📷 Photo</button>
+        <button class="btn-mode" id="mode-meal-text" onclick="setMode('meal','text')">✏️ Saisie texte</button>
+      </div>
+      <div id="meal-photo-section">
+        <div class="upload-area" id="meal-upload-area" onclick="document.getElementById('meal-input').click()">
+          <img id="meal-preview" class="img-preview hidden" alt="Aperçu"/>
+          <div id="meal-placeholder" class="upload-placeholder">
+            <div class="upload-icon">📷</div>
+            <div class="upload-text">Appuie pour prendre une photo</div>
+            <div class="upload-sub">ou importer depuis la galerie</div>
+          </div>
+        </div>
+        <input type="file" id="meal-input" accept="image/*" capture="environment" class="hidden"
+          onchange="previewImage(this,'meal-preview','meal-placeholder','meal')"/>
+      </div>
+      <div id="meal-text-section" class="hidden">
+        <textarea id="meal-text-input" class="text-input-area"
+          placeholder="Décris ton plat... ex: 200g de pâtes carbonara avec lardons, parmesan et 2 œufs. Ou juste : burger frites."
+          oninput="onTextInput('meal',this)"></textarea>
+      </div>
+      <button class="btn-analyze" id="btn-analyze-meal" onclick="analyzeMeal()" disabled>
+        🔍 Analyser ce plat
+      </button>
+    </div>
+
+    <!-- FRIDGE UPLOAD -->
+    <div id="view-fridge" class="view hidden">
+      <div class="view-header">
+        <button class="btn-view-back" onclick="showView('home')">←</button>
+        <h2>🧊 Recette depuis le frigo</h2>
+      </div>
+      <div class="pref-buttons">
+        <button class="btn-pref active" id="pref-plaisir" onclick="selectPref('plaisir')">😋 Plaisir</button>
+        <button class="btn-pref" id="pref-proteine" onclick="selectPref('proteine')">💪 Protéines</button>
+      </div>
+      <div class="input-mode-toggle">
+        <button class="btn-mode active" id="mode-fridge-photo" onclick="setMode('fridge','photo')">📷 Photo du frigo</button>
+        <button class="btn-mode" id="mode-fridge-text" onclick="setMode('fridge','text')">✏️ Écrire les ingrédients</button>
+      </div>
+      <div id="fridge-photo-section">
+        <div class="upload-area" id="fridge-upload-area" onclick="document.getElementById('fridge-input').click()">
+          <img id="fridge-preview" class="img-preview hidden" alt="Frigo"/>
+          <div id="fridge-placeholder" class="upload-placeholder">
+            <div class="upload-icon">📷</div>
+            <div class="upload-text">Photo de ton frigo</div>
+            <div class="upload-sub">ou importer depuis la galerie</div>
+          </div>
+        </div>
+        <input type="file" id="fridge-input" accept="image/*" capture="environment" class="hidden"
+          onchange="previewImage(this,'fridge-preview','fridge-placeholder','fridge')"/>
+      </div>
+      <div id="fridge-text-section" class="hidden">
+        <textarea id="fridge-text-input" class="text-input-area"
+          placeholder="Liste tes ingrédients... ex: œufs, fromage, tomates, courgette, crème fraîche, riz"
+          oninput="onTextInput('fridge',this)"></textarea>
+      </div>
+      <button class="btn-analyze" id="btn-analyze-fridge" onclick="analyzeFridge()" disabled>
+        🍳 Générer une recette
+      </button>
+    </div>
+
+    <!-- LOADING -->
+    <div id="view-loading" class="view hidden">
+      <div class="loading-wrap">
+        <div class="spinner"></div>
+        <h2 id="loading-text">Analyse en cours…</h2>
+        <p id="loading-sub">L'IA examine ton image</p>
+        <div class="loading-steps">
+          <div class="lstep active" id="ls1">🔍 Reconnaissance des aliments</div>
+          <div class="lstep" id="ls2">🧮 Calcul des valeurs nutritionnelles</div>
+          <div class="lstep" id="ls3">💡 Génération des conseils</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEAL RESULT -->
+    <div id="view-meal-result" class="view hidden">
+      <div class="view-header">
+        <button class="btn-view-back" onclick="showView('home')">←</button>
+        <h2>Résultats</h2>
+        <button class="btn-share" onclick="shareResult()" title="Partager">↗</button>
+      </div>
+      <div class="result-card">
+        <div class="result-hero-img" id="result-meal-hero">
+          <img id="result-meal-img" alt="Plat analysé"/>
+          <div class="result-img-overlay">
+            <h3 id="result-meal-name">—</h3>
+            <div id="result-confidence" class="badge">—</div>
+          </div>
+        </div>
+        <div class="result-body">
+          <div class="calories-display">
+            <div class="cal-number" id="result-calories">—</div>
+            <div class="cal-label">kcal / portion</div>
+          </div>
+          <div class="macros-grid">
+            <div class="macro-card macro-p">
+              <div class="macro-icon">💪</div>
+              <div class="macro-val" id="result-proteins">—</div>
+              <div class="macro-name">Protéines</div>
+              <div class="macro-unit">grammes</div>
+            </div>
+            <div class="macro-card macro-c">
+              <div class="macro-icon">⚡</div>
+              <div class="macro-val" id="result-carbs">—</div>
+              <div class="macro-name">Glucides</div>
+              <div class="macro-unit">grammes</div>
+            </div>
+            <div class="macro-card macro-f">
+              <div class="macro-icon">🫧</div>
+              <div class="macro-val" id="result-fats">—</div>
+              <div class="macro-name">Lipides</div>
+              <div class="macro-unit">grammes</div>
+            </div>
+            <div class="macro-card macro-fi">
+              <div class="macro-icon">🌿</div>
+              <div class="macro-val" id="result-fiber">—</div>
+              <div class="macro-name">Fibres</div>
+              <div class="macro-unit">grammes</div>
+            </div>
+          </div>
+          <div class="tip-box" id="result-meal-tip"></div>
+          <button class="btn-analyze" onclick="showView('meal')">📸 Analyser un autre plat</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FRIDGE RESULT -->
+    <div id="view-fridge-result" class="view hidden">
+      <div class="view-header">
+        <button class="btn-view-back" onclick="showView('home')">←</button>
+        <h2>Ta recette</h2>
+        <button class="btn-share" onclick="shareResult()" title="Partager">↗</button>
+      </div>
+      <div class="result-card">
+        <div class="result-hero-img">
+          <img id="result-fridge-img" alt="Frigo"/>
+          <div class="result-img-overlay">
+            <h3 id="result-recipe-name">—</h3>
+            <div id="result-recipe-meta" class="meta-row"></div>
+          </div>
+        </div>
+        <div class="result-body">
+          <div class="ingr-section">
+            <h4>🔍 Ingrédients détectés</h4>
+            <div id="result-ingredients" class="tags-row"></div>
+          </div>
+          <div class="macros-grid macros-small">
+            <div class="macro-card macro-calories-sm">
+              <div class="macro-val" id="recipe-calories">—</div>
+              <div class="macro-name">kcal</div>
+            </div>
+            <div class="macro-card macro-p">
+              <div class="macro-val" id="recipe-proteins">—</div>
+              <div class="macro-name">Prot g</div>
+            </div>
+            <div class="macro-card macro-c">
+              <div class="macro-val" id="recipe-carbs">—</div>
+              <div class="macro-name">Gluc g</div>
+            </div>
+            <div class="macro-card macro-f">
+              <div class="macro-val" id="recipe-fats">—</div>
+              <div class="macro-name">Lip g</div>
+            </div>
+          </div>
+          <div class="steps-section-result">
+            <h4>👨‍🍳 Préparation</h4>
+            <ol id="result-steps" class="steps-list"></ol>
+          </div>
+          <div class="tip-box" id="result-fridge-tip"></div>
+          <button class="btn-analyze" onclick="showView('fridge')">🧊 Nouvelle recette</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HISTORY -->
+    <div id="view-history" class="view hidden">
+      <div class="view-header">
+        <h2>📊 Historique</h2>
+        <button class="btn-clear-history" onclick="clearHistory()">Effacer</button>
+      </div>
+      <div id="history-list" class="history-list"></div>
+      <div id="history-empty" class="empty-state hidden">
+        <div class="empty-icon">📭</div>
+        <p>Aucune analyse pour l'instant.<br>Commence par photographier un plat !</p>
+        <button class="btn-analyze" onclick="showView('home')">Analyser maintenant</button>
+      </div>
+    </div>
+
+    <!-- GOALS -->
+    <div id="view-goals" class="view hidden">
+      <div class="view-header"><h2>🎯 Mes objectifs</h2></div>
+      <div class="goals-section">
+        <div class="goal-card">
+          <h3>Objectif calorique journalier</h3>
+          <div class="goal-input-row">
+            <input type="number" id="goal-input" min="500" max="5000" value="2000" placeholder="kcal"/>
+            <button onclick="saveGoal()">Sauvegarder</button>
+          </div>
+          <div class="goal-presets">
+            <button onclick="setGoalPreset(1500)">🥗 Régime (1500)</button>
+            <button onclick="setGoalPreset(2000)">⚖️ Maintien (2000)</button>
+            <button onclick="setGoalPreset(2500)">💪 Prise masse (2500)</button>
+          </div>
+        </div>
+        <div class="goal-card">
+          <h3>Aujourd'hui</h3>
+          <div class="today-summary" id="today-summary"></div>
+        </div>
+        <div class="goal-card">
+          <h3>Conseils</h3>
+          <ul class="tips-list">
+            <li>🥦 Mange au moins 5 fruits et légumes par jour</li>
+            <li>💧 Bois 1.5 à 2L d'eau quotidiennement</li>
+            <li>🍽️ Prends le temps de manger sans écran</li>
+            <li>⏰ Respecte des horaires de repas réguliers</li>
+            <li>🏃 Associe une bonne nutrition à l'activité physique</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end app-body -->
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="bnav-btn active" id="bnav-home" onclick="switchTab('home')">
+      <span class="bnav-icon">🏠</span><span class="bnav-label">Accueil</span>
+    </button>
+    <button class="bnav-btn" id="bnav-history" onclick="switchTab('history')">
+      <span class="bnav-icon">📊</span><span class="bnav-label">Historique</span>
+    </button>
+    <button class="bnav-btn" id="bnav-goals" onclick="switchTab('goals')">
+      <span class="bnav-icon">🎯</span><span class="bnav-label">Objectifs</span>
+    </button>
+  </nav>
+
+</section><!-- end app -->
+
+<script src="app.js"></script>
+</body>
+</html>
